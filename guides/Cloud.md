@@ -6,6 +6,7 @@ This is a helper for Cloud-Systems. Use it as reference.
 
 Table of Contents:
 - [Up-/Downloading big or many Files](#up-downloading-big-or-many-files)
+- [GitHub Backup](#github-backup)
 
 
 
@@ -66,12 +67,114 @@ Here it is with the example of OneDrive.
     For that you can add `--dry-run` to just show you what would be changed without really doing it.
 6. Synchronize but without deleting something
     ```bash
-    rclone copy "C:\Bilder" "onedrive:Bilder" --update
+    rclone copy "C:\Bilder" "onedrive:Bilder" --update --progress --transfers=8 --checkers=16
 
-    rclone copy "onedrive:Bilder" "C:\Bilder" --update
+    rclone copy "onedrive:Bilder" "C:\Bilder" --update --progress --transfers=8 --checkers=16
     ```
     This will only copy all new files and replace files via the time-stamp else no deletion will happen. Both folders contain at the end the same content.
 
+
+
+<br><br>
+
+---
+
+### GitHub Backup
+
+To create a backup from GitHub you should [install the github cli](https://cli.github.com/) (check it with `gh --version`), and run following in a terminal (maybe git bash) to login `gh auth login` (check it with `gh auth status`).
+
+Next create a backup-github.sh, maybe via git bash `touch backup-github.sh` and then put following code:
+```bash
+# Run me in git bash: TARGET_DIR="/f/backup/2026_12-github_m-106" && bash backup-github.sh 2>&1 | tee "$TARGET_DIR/backup.log"
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET_DIR="/f/backup/2026_12-github_m-106"
+# TARGET_DIR="/c/Users/tobia/github-backup"
+mkdir -p "$TARGET_DIR"
+
+# Einzelne Repositories überspringen (Format: "Owner/RepoName")
+SKIP_REPOS=(
+  # "M-106/altes-test-repo"
+)
+
+# Ganze Organisationen überspringen (Format: "OrgName")
+SKIP_ORGS=(
+  "EpicGames"
+  "HSO-swehr"
+  "goava-ai"
+  # "KI-Bohrer"
+)
+
+is_skipped_repo() {
+  local target="$1"
+  local item
+  for item in "${SKIP_REPOS[@]}"; do
+    if [ "$item" = "$target" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+is_skipped_org() {
+  local target="$1"
+  local item
+  for item in "${SKIP_ORGS[@]}"; do
+    if [ "$item" = "$target" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+gh api --paginate user/repos --jq '.[] | "\(.owner.login)\t\(.full_name)\t\(.clone_url)"' | while IFS=$'\t' read -r owner repo url; do
+  [ -z "$repo" ] && continue
+
+  if is_skipped_org "$owner"; then
+    echo "Überspringe Org: $repo (Org: $owner)"
+    continue
+  fi
+
+  if is_skipped_repo "$repo"; then
+    echo "Überspringe Repo: $repo"
+    continue
+  fi
+
+  repo_dir="$TARGET_DIR/${repo}.git"
+  mkdir -p "$(dirname "$repo_dir")"
+
+  if [ -d "$repo_dir" ]; then
+    echo "Aktualisiere: $repo"
+    git -C "$repo_dir" remote update --prune
+  else
+    echo "Klone (Mirror): $repo"
+    git clone --mirror "$url" "$repo_dir"
+  fi
+done
+```
+
+It is very important that you adjust the TARGET_DIR, for example with:
+```bash
+TARGET_DIR="/f/backup/2026_12-github_m-106"
+# or TARGET_DIR="/c/Users/tobia/github-backup"`
+
+# ...
+
+# Skip specific repos
+SKIP_REPOS=()
+
+# Skip all repos from an organization
+SKIP_ORGS=(
+  "EpicGames"
+)
+``` 
+
+Finally you can execute the bash to backup your repos:
+```bash
+TARGET_DIR="/f/backup/2026_12-github_username && bash backup-github.sh 2>&1 | tee "$TARGET_DIR/backup.log"
+```
 
 
 
