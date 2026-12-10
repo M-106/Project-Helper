@@ -96,7 +96,9 @@ mkdir -p "$TARGET_DIR"
 
 # Einzelne Repositories überspringen (Format: "Owner/RepoName")
 SKIP_REPOS=(
-  # "M-106/altes-test-repo"
+  "M-106/ONLY_FORK_UnrealEngine"
+  "M-106/Project-Lake"
+  "M-106/ONLY_FORK_sage"
 )
 
 # Ganze Organisationen überspringen (Format: "OrgName")
