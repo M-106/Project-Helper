@@ -1208,4 +1208,19 @@ Get current status of submodules:
 git submodule status
 ```
 
+See changes in the submodules:
+```bash
+git submodule foreach --recursive 'git status -s'
+```
+
+Resetting submodules:
+```bash
+# removing local changes in all submodules
+git submodule foreach --recursive 'git reset --hard && git clean -fd'
+
+# checkout submodules to the standard commit
+git submodule update --init --recursive --checkout
+```
+
+
 

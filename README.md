@@ -22,7 +22,13 @@ Local Installation of the Project-Helper Guides:
     ```git
     git clone https://github.com/M-106/Project-Helper.git
     git submodule init
-    git submodule update
+
+    # maybe fix submodules if there are unknown changes right at the beginning
+    git submodule foreach --recursive 'git reset --hard && git clean -fd'
+    git submodule update --init --recursive --checkout
+    
+    # Update the submodules
+    git submodule update --recursive --remote
     ```
 - Download the PDF file *(coming in future)*
 
