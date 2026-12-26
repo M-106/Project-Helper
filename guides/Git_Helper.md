@@ -4,6 +4,7 @@
 
 Contents:
 - [Git Helper](#git-helper)
+    - [Setup](#setup)
     - [Most important Git commands to remember](#most-important-git-commands-to-remember)
     - [Notes](#notes)
     - [Git Example Worklfow](#git-example-worklfow)
@@ -15,6 +16,59 @@ Contents:
     - [Git Submodules](#git-submodules)
 
 > click the **rocket** for going **back**
+
+
+<br><br>
+
+---
+### Setup
+
+---
+
+1. You need to **install git**
+    - On Windows download isntaller on the [official website](https://git-scm.com/install/windows)
+    - On Linux (Ubuntu) use `sudo apt-get install git` -> see the [official website](https://git-scm.com/install/linux) for more infos
+2. Set Commit Name and Email
+    ```bash
+    git config --global user.name [name]
+    git config --global user.email [email]
+    ```
+3. Clone repos (also private ones)
+    1. **Using Personal Access Token**
+        - Open GitHub and go to `Settings` → `Developer settings` → `Personal access tokens`
+        - Create a classic or fien grained token, depending on how strict your steup should be AND save your generated token into your password manager (the token will be shown only once)
+        - During cloning use your email from github and for password use the generated token
+        - (You can save your token by using `git config --global credential.helper store`, which tells git to save future credentials inside of a file -> so just run the command and you will in future only have to type passwords one time)
+    2. **Using GitHub CLI**
+        - [Install GitHub CLI](https://cli.github.com/) -> `sudo apt update; sudo apt install gh` or just use the isntaller under windows
+        - Login: `gh auth login` -> you can login via browser then -> check with `gh auth status`
+        - Cloning: `gh repo clone USERNAME/REPO`
+    3. **Using SSH**
+        - Generate Key (passphrase is optional and the save name/localtion can be changed if wanted)
+            ```bash
+            ssh-keygen -t ed25519 -C "example_email@gmail.com"
+            ```
+        - Add ssh key in manager
+            ```bash
+            eval "$(ssh-agent -s)"
+            ssh-add ~/.ssh/id_ed25519
+            ```
+        - Copy public key. Copy the output from following command and add it in GitHub under `Settings` → `SSH and GPG keys` → `New SSH key`
+            ```bash
+            cat ~/.ssh/id_ed25519.pub
+            ```
+        - Now test your connection (should output a greeding with your username): 
+            ```bash
+            ssh -T git@github.com
+            ```
+        - Now you can start cloning!
+            ```bash
+            git clone git@github.com:USERNAME/REPO.git
+            ```
+
+That your commits are signed with your name and email, you should 
+
+
 
 <br><br>
 
