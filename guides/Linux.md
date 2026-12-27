@@ -394,6 +394,16 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
     python3 --version
     pip3 --version
     ```
+    [NEW] Install PyENV
+    ```bash
+    sudo apt update
+    sudo apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+    curl https://pyenv.run | bash
+    echo -e 'export PYENV_ROOT="$HOME/.pyenv"\nexport PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+    echo -e 'eval "$(pyenv init --path)"\neval "$(pyenv init -)"' >> ~/.bashrc
+    exec "$SHELL"
+    pyenv --version
+    ```
 - Julia <br>
     Installation:
     ```bash
@@ -415,6 +425,8 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
     ```bash
     sudo apt update
     sudo apt install gcc g++
+    sudo apt install -y build-essential cmake ninja-build gdb pkg-config
+    sudo apt install -y clang clangd clang-format lldb ccache
     ```
     Install a specific version:
     ```bash
@@ -426,6 +438,18 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 9
 
     sudo update-alternatives --config g++
+    ```
+- Rust
+    ```bash
+    sudo apt update && sudo apt install -y curl build-essential
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    ```
+    Check installation:
+    ```bash
+    source "$HOME/.cargo/env"
+    rustc --version
+    cargo --version
+    rustup --version
     ```
 - Latex <br>
     Install LaTex, Biber and TexStudio:
