@@ -421,23 +421,10 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
     sudo mv julia-1.10.0 /opt/julia
     sudo ln -s /opt/julia/bin/julia /usr/local/bin/julia
     ```
-- C++ (Compiler) [or see here for a more complete installation](https://github.com/M-106/CPP/blob/main/docs/Basics/Installation.md#installation_on_linux) <br>
+- C++ (Compiler) [or see here for a more complete installation](https://github.com/M-106/CPP/blob/main/docs/Basics/Installation.md) <br>
     ```bash
     sudo apt update
-    sudo apt install gcc g++
-    sudo apt install -y build-essential cmake ninja-build gdb pkg-config
-    sudo apt install -y clang clangd clang-format lldb ccache
-    ```
-    Install a specific version:
-    ```bash
-    sudo apt install gcc-6 g++-6
-    ```
-    Switiching Versions:
-    ```bash
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 6
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 9
-
-    sudo update-alternatives --config g++
+    sudo apt install -y build-essential cmake ninja-build gdb pkg-config clang clangd clang-format lldb ccache
     ```
 - Rust
     ```bash
@@ -471,6 +458,14 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
         ```bash
         qalculate-gtk
         ```
+- RCLONE (for robust file transfers) -> ([also see here for explanation](./Cloud.md))
+    ```bash
+    sudo -v ; curl https://rclone.org/install.sh | sudo bash
+
+    # or
+
+    sudo apt install rclone
+    ```
 - Typora
     ```bash
     wget -qO - https://typora.io/linux/public-key.asc | sudo apt-key add -
@@ -478,6 +473,7 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
     sudo apt update
     sudo apt install typora
     ```
+- OBS Studio -> [see download page](https://obsproject.com/de/download) or see the unoffical release in Ubuntu Software Center
 - Unreal Engine
     1. Follow the steps of the [official website](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine) to get access to their GitHub projects, they wrote (I cite them directly):
         1. Navigate to [GitHub](https://github.com/) and sign up for an account.
@@ -525,11 +521,6 @@ sudo ln -s $(pwd)/zotero /usr/local/bin/zotero
         ```bash
         UnrealEditor
         ```
-- rclone ([also see here for explanation](./Cloud.md))
-    ```bash
-    sudo apt install rclone
-    ```
-- OBS Studio -> [see download page](https://obsproject.com/de/download) or see the unoffical release in Ubuntu Software Center
 - Docker:
     ```bash
     sudo apt update
